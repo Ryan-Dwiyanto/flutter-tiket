@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'home_page.dart';
+import 'package:google_fonts/google_fonts.dart';
+
 
 class LandingPage extends StatelessWidget {
   const LandingPage({super.key});
@@ -37,7 +39,7 @@ class LandingPage extends StatelessWidget {
               children: [
                 Text(
                   "Ticketing App",
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     fontWeight: FontWeight.bold,
                     fontSize: 26,
                   ),
@@ -46,7 +48,7 @@ class LandingPage extends StatelessWidget {
                 Text(
                   "Membantu anda untuk managemen pembelian Tiket agar lebih efisien",
                   textAlign: TextAlign.center,
-                  style: TextStyle(
+                  style: GoogleFonts.poppins(
                     fontSize: 14,
                     color: Colors.grey
                   ),
@@ -66,7 +68,7 @@ class LandingPage extends StatelessWidget {
                     child: Center(
                       child: Text(
                         "Get Started",
-                        style: TextStyle(
+                        style: GoogleFonts.poppins(
                           color: Colors.white,
                           fontWeight: FontWeight.w500,
                           fontSize: 20,

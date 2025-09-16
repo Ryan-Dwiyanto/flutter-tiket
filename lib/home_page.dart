@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'payment_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -11,7 +12,7 @@ class HomePage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           "Ticketing App",
-          style: TextStyle(
+          style: GoogleFonts.poppins(
             fontWeight: FontWeight.bold,
             ),
         ),
@@ -60,16 +61,16 @@ class HomePage extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(title,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold)),
           SizedBox(height: 5),
-          Text(content, style: TextStyle(fontSize: 14)),
+          Text(content, style: GoogleFonts.poppins(fontSize: 14)),
           // SizedBox(height: 10,),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             crossAxisAlignment: CrossAxisAlignment.end,
             children: [
               Text("Rp. $price",
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blue),),
+              style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.bold, color: Colors.blue),),
               GestureDetector(
                   onTap: () {
                     Navigator.push(context, MaterialPageRoute(builder: (context) => PaymentPage(
@@ -95,7 +96,7 @@ class HomePage extends StatelessWidget {
                           SizedBox(width: 10,),
                           Text(
                             "Beli",
-                            style: TextStyle(
+                            style: GoogleFonts.poppins(
                               color: Colors.white,
                               fontWeight: FontWeight.w500,
                               fontSize: 14,

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'receipt_page.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class PaymentPage extends StatelessWidget {
   final String title;
@@ -19,7 +20,7 @@ class PaymentPage extends StatelessWidget {
       appBar: AppBar(
         title: Text(
           "Pembayaran",
-          style: TextStyle(
+          style: GoogleFonts.poppins(
             fontWeight: FontWeight.bold,
             ),
         ),
@@ -54,15 +55,15 @@ class PaymentPage extends StatelessWidget {
                       CircleAvatar(
                         radius: 25,
                         backgroundColor: Colors.grey[200],
-                        child: Icon(Icons.receipt_long),
+                        child: Image.asset('assets/logos/Vector.png', fit: BoxFit.cover),
                       ),
                       SizedBox(width: 20,),
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text("Total Tagihan", style: TextStyle(fontWeight: FontWeight.w400, fontSize: 12),),
+                          Text("Total Tagihan", style: GoogleFonts.poppins(fontWeight: FontWeight.w400, fontSize: 12),),
                           SizedBox(height: 2,),
-                          Text("Rp. $price", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 24),),
+                          Text("Rp. $price", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 24),),
                         ],
                       ),
                       
@@ -72,15 +73,15 @@ class PaymentPage extends StatelessWidget {
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Nama Pesanan", style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14),),
-                      Text("$title - $content", style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14),),
+                      Text("Nama Pesanan", style: GoogleFonts.poppins(fontWeight: FontWeight.w400, fontSize: 12),),
+                      Text("$title - $content", style: GoogleFonts.poppins(fontWeight: FontWeight.w500, fontSize: 12),),
                     ],
                   ),
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Text("Tanggal", style: TextStyle(fontWeight: FontWeight.w400, fontSize: 14),),
-                      Text("25 Mei 2025", style: TextStyle(fontWeight: FontWeight.w500, fontSize: 14),),
+                      Text("Tanggal", style: GoogleFonts.poppins(fontWeight: FontWeight.w400, fontSize: 12),),
+                      Text("25 Mei 2025", style: GoogleFonts.poppins(fontWeight: FontWeight.w500, fontSize: 12),),
                     ],
                   ),
                 ],
@@ -91,7 +92,7 @@ class PaymentPage extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20,),
-                child: Text("Pilih Metode Pembayaran", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 14),),
+                child: Text("Pilih Metode Pembayaran", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 14),),
               ),
             ),
             SizedBox(height: 5,),
@@ -103,7 +104,7 @@ class PaymentPage extends StatelessWidget {
               alignment: Alignment.centerLeft,
               child: Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 20,),
-                child: Text("Punya Pertanyaan?", style: TextStyle(fontWeight: FontWeight.w600, fontSize: 12),),
+                child: Text("Punya Pertanyaan?", style: GoogleFonts.poppins(fontWeight: FontWeight.w600, fontSize: 12),),
               ),
             ),
             SizedBox(height: 5,),
@@ -129,7 +130,12 @@ class PaymentPage extends StatelessWidget {
                     color: Colors.blue,
                   ),
                   SizedBox(width: 10,),
-                  Text("Hubungi Admin untuk bantuan\npembayaran", style: TextStyle(fontSize: 14)),
+                  Flexible(
+                    child: Text(
+                      "Hubungi Admin untuk bantuan pembayaran",
+                      style: GoogleFonts.poppins(fontSize: 14),
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -176,7 +182,7 @@ class PaymentPage extends StatelessWidget {
                     color: bgColor,
                   ),
                   SizedBox(width: 10),
-                  Text(content, style: TextStyle(fontSize: 14)),
+                  Text(type, style: GoogleFonts.poppins(fontSize: 14)),
                 ],
               ),
               Icon(Icons.arrow_forward_ios),
