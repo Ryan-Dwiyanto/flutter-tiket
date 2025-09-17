@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'receipt_page.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:intl/intl.dart';
 
 class PaymentPage extends StatelessWidget {
   final String title;
@@ -30,7 +31,8 @@ class PaymentPage extends StatelessWidget {
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
         color: Colors.grey[200],
-        child: Column(
+        child: SingleChildScrollView(
+        child:  Column(
           children: [
             SizedBox(height: 20,),
             Container(
@@ -81,7 +83,13 @@ class PaymentPage extends StatelessWidget {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text("Tanggal", style: GoogleFonts.poppins(fontWeight: FontWeight.w400, fontSize: 12),),
-                      Text("25 Mei 2025", style: GoogleFonts.poppins(fontWeight: FontWeight.w500, fontSize: 12),),
+                      Text(
+                        DateFormat('dd MMMM yyyy').format(DateTime.now()),
+                        style: GoogleFonts.poppins(
+                          fontWeight: FontWeight.w500,
+                          fontSize: 12,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -96,9 +104,9 @@ class PaymentPage extends StatelessWidget {
               ),
             ),
             SizedBox(height: 5,),
-            buildCard(icon: Icons.money, type: "Tunai", bgColor: Colors.green),
-            buildCard(icon: Icons.credit_card, type: "Kartu Kredit", bgColor: Colors.purple),
-            buildCard(icon: Icons.qr_code, type: "QRIS", bgColor: Colors.blue),
+            buildCard(icon: "Tunai", type: "Tunai (Cash)", bgColor: Colors.green, Dialog: () => _showCashPaymentDialog(context)),
+            buildCard(icon: "KartuKredit", type: "Kartu Kredit", bgColor: Colors.purple, Dialog: () => _showCardPaymentDialog(context)),
+            buildCard(icon: "Qris", type: "QRIS / QR Pay", bgColor: Colors.blue, Dialog: () => _showQrisPaymentDialog(context)),
             SizedBox(height: 20,),
             Align(
               alignment: Alignment.centerLeft,
@@ -125,15 +133,12 @@ class PaymentPage extends StatelessWidget {
               ),
               child: Row(
                 children: [
-                  Icon(
-                    Icons.question_mark_rounded,
-                    color: Colors.blue,
-                  ),
+                  Image.asset('assets/icons/QuestionMarkRounded.png', width: 24, height: 24, color: Colors.blue,),
                   SizedBox(width: 10,),
                   Flexible(
                     child: Text(
                       "Hubungi Admin untuk bantuan pembayaran",
-                      style: GoogleFonts.poppins(fontSize: 14),
+                      style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w400),
                     ),
                   ),
                 ],
@@ -141,21 +146,19 @@ class PaymentPage extends StatelessWidget {
             ),
           ],
         ),
+        )
       ),
     );
   }
     Widget buildCard({
-    required IconData icon,
+    required String icon,
     required String type,
     required Color? bgColor,
+    required Function() Dialog
   }) {
     return Builder(
       builder: (context) => GestureDetector(
-        onTap: () {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => ReceiptPage(
-            type: type,
-          )));
-        },
+        onTap: Dialog,
         child: Container(
           width: MediaQuery.of(context).size.width,
           margin: EdgeInsets.symmetric(horizontal: 20, vertical: 8),
@@ -165,7 +168,7 @@ class PaymentPage extends StatelessWidget {
             borderRadius: BorderRadius.circular(15.0),
             boxShadow: [
               BoxShadow(
-                color: Colors.black.withOpacity(0.1),
+                color: Colors.black.withOpacity(0.2),
                 blurRadius: 4,
                 offset: Offset(0, 2),
               ),
@@ -177,15 +180,113 @@ class PaymentPage extends StatelessWidget {
             children: [
               Row(
                 children: [
-                  Icon(
-                    icon,
-                    color: bgColor,
-                  ),
+                  Image.asset("assets/icons/${icon.toString().split('.').last}.png", width: 30, height: 30),
                   SizedBox(width: 10),
-                  Text(type, style: GoogleFonts.poppins(fontSize: 14)),
+                  Text(type, style: GoogleFonts.poppins(fontSize: 14, fontWeight: FontWeight.w500),),
                 ],
               ),
-              Icon(Icons.arrow_forward_ios),
+              Icon(Icons.arrow_forward_ios, color: Colors.grey[400],),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+  void _showCashPaymentDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => CostumDialog(
+        content: "Jika pembayaran telah diterima, klik button konfirmasi pembayaran untuk menyelesaikan transaksi",
+        title: "Pembayaran Tunai",
+        type: "Pembayaran Tunai",
+        image: "PembayaranTunai",
+      ),
+    );
+  }
+
+  void _showCardPaymentDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => CostumDialog(
+        content: "Pastikan nominal dan tujuan pembayaran sudah benar sebelum melanjutkan.",
+        title: "Transfer Pembayaran",
+        type: "Pembayaran Kartu Kredit",
+        image: "PembayaranKartuKredit",
+      ),
+    );
+  }
+
+  void _showQrisPaymentDialog(BuildContext context) {
+    showDialog(
+      context: context,
+      builder: (context) => CostumDialog(
+        content: "Gunakan aplikasi e-wallet atau mobile banking untuk scan QR di atas dan selesaikan pembayaran",
+        title: "Scan QR Untuk Pembayaran",
+        type: "Pembayaran QRIS",
+        image: "PembayaranQris",
+      ),
+    );
+  }
+
+  Widget CostumDialog({
+    required String type,
+    required String title,
+    required String content,
+    required String image
+  }){ 
+    return Builder(
+      builder: (context) => Dialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(15.0)),
+        backgroundColor: Colors.white,
+        child: Container(
+          padding: EdgeInsets.all(15),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(type, style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600, color: Colors.blue),),
+                  GestureDetector(
+                    onTap: () {
+                      Navigator.pop(context);
+                    },
+                    child: Icon(Icons.close, color: Colors.grey[400],),
+                  ),
+                ],
+              ),
+              SizedBox(height: 7,),
+              Container(
+                padding: EdgeInsets.all(20),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Image.asset("assets/images/${image.toString().split('.').last}.png", width: 100, height: 100),
+                    SizedBox(height: 25,),
+                    Text(title, textAlign: TextAlign.center, style: GoogleFonts.poppins(fontSize: 16, fontWeight: FontWeight.w600),),
+                    SizedBox(height: 5,),
+                    Text(content, textAlign: TextAlign.center, style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w400),),
+                    SizedBox(height: 15,),
+                    GestureDetector(
+                      onTap: () {
+                        Navigator.pop(context);
+                      },
+                      child: Container(
+                        width: double.infinity,
+                        padding: EdgeInsets.all(15),
+                        decoration: BoxDecoration(
+                          color: Colors.blue,
+                          borderRadius: BorderRadius.circular(15.0),
+                        ),
+                        child: Center(
+                          child: Text("Konfirmasi Pembayaran", style: GoogleFonts.poppins(fontSize: 12, fontWeight: FontWeight.w600, color: Colors.white),),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
             ],
           ),
         ),
